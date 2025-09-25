@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authorization Sуrver</title>
+  <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .container {
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        width: 100%;
+        max-width: 500px;
+        overflow: hidden;
+    }
+
+    .header {
+        background: #4a6bdf;
+        color: white;
+        padding: 25px 30px;
+        text-align: center;
+    }
+
+    .header h1 {
+        font-weight: 600;
+        font-size: 24px;
+    }
+
+    .form-container {
+        padding: 30px;
+    }
+
+    .client-info {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .client-name {
+        font-weight: 600;
+        color: #4a6bdf;
+        font-size: 18px;
+    }
+
+    .welcome-text {
+        text-align: center;
+        font-size: 16px;
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    .access-request {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 25px;
+        border-left: 4px solid #4a6bdf;
+    }
+
+    .access-title {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 15px;
+        font-size: 16px;
+    }
+
+    .scope-list {
+        list-style: none;
+        margin: 15px 0;
+    }
+
+    .scope-list li {
+        padding: 8px 0;
+        color: #555;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        align-items: center;
+    }
+
+    .scope-list li:last-child {
+        border-bottom: none;
+    }
+
+    .scope-icon {
+        margin-right: 10px;
+        color: #4a6bdf;
+        font-weight: bold;
+    }
+
+    .login-form {
+        margin-top: 25px;
+        animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: #333;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 16px;
+        transition: border-color 0.3s;
+    }
+
+    .form-group input:focus {
+        border-color: #4a6bdf;
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(74, 107, 223, 0.2);
+    }
+
+    .submit-btn {
+        background: #4a6bdf;
+        color: white;
+        border: none;
+        padding: 15px;
+        border-radius: 6px;
+        width: 100%;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-top: 10px;
+    }
+
+    .submit-btn:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+        background: #3a5bc9;
+        transform: translateY(-1px);
+    }
+
+    .error-message {
+        color: #d9534f;
+        background-color: #f8d7da;
+        border: 1px solid #f5c6cb;
+        padding: 10px;
+        border-radius: 4px;
+        margin-bottom: 20px;
+        text-align: center;
+        display: none;
+        animation: shake 0.5s;
+    }
+
+    .success-message {
+        color: #28a745;
+        background-color: #d4edda;
+        border: 1px solid #c3e6cb;
+        padding: 10px;
+        border-radius: 4px;
+        margin-bottom: 20px;
+        text-align: center;
+        display: none;
+    }
+
+    .loading {
+        display: none;
+        text-align: center;
+        margin: 20px 0;
+    }
+
+    .loading-spinner {
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #4a6bdf;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto;
+    }
+
+    @media (max-width: 480px) {
+        .container {
+            max-width: 100%;
+        }
+
+        .form-container {
+            padding: 20px;
+        }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+        20%, 40%, 60%, 80% { transform: translateX(5px); }
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Authorization Server</h1>
+  </div>
+
+  <div class="form-container">
+    <div class="client-info">
+      <div class="client-name">Приложение: Client</div>
+    </div>
+
+    <div class="welcome-text">
+      Запрос на авторизацию
+    </div>
+
+    <!-- Сообщение об ошибке -->
+    <div id="errorMessage" class="error-message" style="display: none;">
+      Ошибка авторизации
+    </div>
+
+    <!-- Сообщение об успехе -->
+    <div id="successMessage" class="success-message" style="display: none;">
+      Авторизация прошла успешно! Перенаправление...
+    </div>
+
+    <!-- Индикатор загрузки -->
+    <div id="loading" class="loading">
+      <div class="loading-spinner"></div>
+      <p id="loadingText">Выполняется авторизация...</p>
+    </div>
+
+    <!-- Запрос доступа -->
+    <div class="access-request">
+      <div class="access-title">Client запрашивает доступ к:</div>
+      <ul class="scope-list">
+        <li><span class="scope-icon">✓</span> Основной профиль (имя, email)</li>
+        <li><span class="scope-icon">✓</span> Информация для аутентификации</li>
+      </ul>
+    </div>
+
+    <!-- Форма входа -->
+    <form id="loginForm" class="login-form">
+      <div class="form-group">
+        <label for="username">Логин</label>
+        <input type="text" id="username" name="username" required
+               placeholder="Введите ваш логин">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Пароль</label>
+        <input type="password" id="password" name="password" required
+               placeholder="Введите ваш пароль">
+      </div>
+
+      <button type="submit" class="submit-btn" id="loginBtn">Авторизовать</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const loginForm = document.getElementById('loginForm');
+    const loginBtn = document.getElementById('loginBtn');
+    const errorMessage = document.getElementById('errorMessage');
+    const successMessage = document.getElementById('successMessage');
+    const loading = document.getElementById('loading');
+    const loadingText = document.getElementById('loadingText');
+
+    // Получаем параметры из URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const clientId = urlParams.get('client_id');
+    const responseType = urlParams.get('response_type') || 'code';
+    const scope = urlParams.get('scope') || '';
+    const redirectUri = 'http://localhost:8080/client/login-form';
+    const state = urlParams.get('state') || '';
+
+    // Показываем информацию о клиенте
+    if (clientId) {
+      document.querySelector('.client-name').textContent = `Приложение: ${clientId}`;
+    }
+
+    // Обработка ошибок из URL параметров
+    if (urlParams.has('error')) {
+        showError(urlParams.get('error_description') || 'Ошибка авторизации');
+    }
+
+    // Обработка отправки формы входа
+    loginForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        // Валидация формы
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        if (!username || !password) {
+            showError('Пожалуйста, заполните все поля');
+            return;
+        }
+
+        // Показываем индикатор загрузки
+        loading.style.display = 'block';
+        loadingText.textContent = 'Выполняется аутентификация...';
+        loginBtn.disabled = true;
+
+        try {
+    // Отправляем запрос на аутентификацию
+    const response = await fetch('http://localhost:8080/auth-server/auth/authentication', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            username: username,
+            password: password
+        })
+    });
+
+    if (!response.ok) {
+        // Если ответ не OK, пытаемся получить текст ошибки
+        let errorText = `Ошибка сервера: ${response.status}`;
+        try {
+            const errorData = await response.json();
+            errorText = errorData.message || errorText;
+        } catch (e) {
+            // Если не удалось распарсить JSON, пробуем получить текст
+            errorText = await response.text() || errorText;
+        }
+        throw new Error(errorText);
+    }
+
+    // Получаем JSON с данными авторизации из ответа
+    const authData = await response.json();
+
+    if (!authData || !authData.code) {
+        throw new Error('Не получен код авторизации');
+    }
+
+    // Показываем сообщение об успехе
+    showSuccess('Аутентификация прошла успешно!');
+    loadingText.textContent = 'Перенаправление на клиентское приложение...';
+
+    // Перенаправляем на redirect_uri со всеми данными авторизации
+    setTimeout(() => {
+        // Формируем URL для перенаправления
+        const redirectUrl = new URL(redirectUri);
+
+        // Добавляем все поля из authData как параметры URL
+        Object.keys(authData).forEach(key => {
+            if (authData[key] !== null && authData[key] !== undefined) {
+                redirectUrl.searchParams.append(key, authData[key]);
+            }
+        });
+
+        if (state) redirectUrl.searchParams.append('state', state);
+
+        // Перенаправляем
+        window.location.href = redirectUrl.toString();
+    }, 1500);
+} catch (error) {
+    // Обработка ошибок
+    showError(error.message);
+    submitButton.disabled = false;
+    loadingText.textContent = '';
+}
+   });
+
+    function showError(message) {
+        errorMessage.textContent = message;
+        errorMessage.style.display = 'block';
+        successMessage.style.display = 'none';
+
+        // Автоматическое скрытие ошибки через 5 секунд
+        setTimeout(() => {
+            errorMessage.style.display = 'none';
+        }, 5000);
+    }
+
+    function showSuccess(message) {
+        successMessage.textContent = message;
+        successMessage.style.display = 'block';
+        errorMessage.style.display = 'none';
+    }
+
+    // Автофокус на поле логина при загрузке
+    document.getElementById('username').focus();
+  });
+</script>
+</body>
+</html>

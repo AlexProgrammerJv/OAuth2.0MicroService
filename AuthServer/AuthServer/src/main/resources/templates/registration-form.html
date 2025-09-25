@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 440px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: #4a6bdf;
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-weight: 600;
+            font-size: 24px;
+        }
+
+        .form-container {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #4a6bdf;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(74, 107, 223, 0.2);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+        }
+
+        .checkbox-group input {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+        }
+
+        .checkbox-group label {
+            color: #555;
+            font-size: 15px;
+        }
+
+        .divider {
+            height: 1px;
+            background-color: #e0e0e0;
+            margin: 25px 0;
+        }
+
+        .submit-btn {
+            background: #4a6bdf;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 6px;
+            width: 100%;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #3a5bc9;
+        }
+
+        .error-message {
+            color: #d9534f;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .validation-error {
+            color: #721c24;
+            background-color: #ffcccc;
+            border: 1px solid #f5c6cb;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+            font-weight: 500;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .success-message {
+            color: #155724;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                max-width: 100%;
+            }
+
+            .form-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Регистрация</h1>
+    </div>
+
+    <div class="form-container">
+        <div class="error-message" id="errorMessage"></div>
+        <div class="validation-error" id="validationError">
+            Ошибка регистрации! Возможная причина: введенные данные не прошли валидацию! Попробуйте еще раз
+        </div>
+        <div class="success-message" id="successMessage"></div>
+
+        <form id="registrationForm">
+            <div class="form-group">
+                <label for="email">Почта</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="username">Логин</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Пароль</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Повторите пароль</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="agree" name="agree" required>
+                <label for="agree">Я согласие на обработку персональных данных</label>
+            </div>
+
+            <div class="divider"></div>
+
+            <button type="submit" class="submit-btn">Зарегистрироваться</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.getElementById('registrationForm').addEventListener('submit', function(e)
+    {
+        e.preventDefault();
+
+        // Скрыть предыдущие сообщения
+        document.getElementById('errorMessage').style.display = 'none';
+        document.getElementById('successMessage').style.display = 'none';
+        document.getElementById('validationError').style.display = 'none';
+
+        // Получить значения полей
+        const email = document.getElementById('email').value;
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const agree = document.getElementById('agree').checked;
+
+        // Простая валидация
+        if (password !== confirmPassword) {
+            showError('Пароли не совпадают!');
+            return;
+        }
+
+        if (!agree) {
+            showError('Необходимо согласие на обработку персональных данных');
+            return;
+        }
+
+        // Дополнительная валидация
+        if (!validateEmail(email)) {
+            showValidationError();
+            return;
+        }
+
+        if (!validateUsername(username)) {
+            showValidationError();
+            return;
+        }
+
+        if (!validatePassword(password)) {
+            showValidationError();
+            return;
+        }
+
+        // Создать объект для отправки
+        const formData = {
+            username: username,
+            email: email,
+            password: password
+        };
+
+        // Отправить данные на сервер
+       fetch('http://localhost:8080/auth-server/auth/signup', {
+        method: 'POST',
+        headers: {
+        'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formData)
+    })
+    .then(response => {
+    console.log('Response status:', response.status);
+
+    if (!response.ok) {
+        return response.text().then(errorData => {
+            console.log('Error response:', errorData);
+            if (response.status === 400) {
+                showValidationError();
+            } else {
+                throw new Error(errorData || 'Ошибка регистрации');
+            }
+        });
+    }
+    return response.text(); // Получаем текст ответа
+})
+.then(data => {
+    console.log('Success response:', data);
+
+     try {
+        // Пытаемся распарсить JSON
+        const jsonData = JSON.parse(data);
+        if (jsonData.redirectUrl) {
+            window.location.href = jsonData.redirectUrl;
+        } else {
+            // Если JSON но нет redirectUrl
+            window.location.href = 'http://localhost:8080/auth-server/success-signup?username=' + encodeURIComponent(username);
+        }
+    } catch (e) {
+        // Если ответ не JSON, просто перенаправляем
+        window.location.href = 'http://localhost:8080/auth-server/success-signup' + encodeURIComponent(username);
+    }
+})
+.catch(error => {
+    console.error('Fetch error:', error);
+    showError(error.message || 'Не удалось зарегистрировать пользователя');
+});
+  });
+
+    // Функции валидации
+    function validateEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+    }
+
+    function validateUsername(username) {
+        // Логин должен быть от 3 до 20 символов
+        return username.length >= 3 && username.length <= 20;
+    }
+
+    function validatePassword(password) {
+        // Пароль должен быть не менее 6 символов
+        return password.length >= 6;
+    }
+
+    function showError(message) {
+        const errorElement = document.getElementById('errorMessage');
+        errorElement.textContent = message;
+        errorElement.style.display = 'block';
+    }
+
+    function showValidationError() {
+        const validationError = document.getElementById('validationError');
+        validationError.style.display = 'block';
+
+        // Прокрутить к сообщению об ошибке
+        validationError.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function showSuccess(message) {
+        const successElement = document.getElementById('successMessage');
+        successElement.textContent = message;
+        successElement.style.display = 'block';
+    }
+</script>
+</body>
+</html>

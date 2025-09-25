@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+      </profile>
+      <profile name="Annotation profile for GlobalServiceJWT" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.38/lombok-1.18.38.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.38/lombok-1.18.38.jar" />
+        </processorPath>
+        <module name="GlobalServiceJWT" />
+      </profile>
+      <profile name="Annotation profile for GatewayServer" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.38/lombok-1.18.38.jar" />
+        </processorPath>
+        <module name="GatewayServer" />
+        <module name="EurekaServer" />
+        <module name="GlobalServiceJWT1" />
+      </profile>
+      <profile name="Annotation profile for Java_HomewokrSpringSem7_ResourceServer" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.40/lombok-1.18.40.jar" />
+        </processorPath>
+        <module name="ResourceServer" />
+        <module name="Client" />
+        <module name="AuthServer" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="GlobalAuthService" target="17" />
+      <module name="GlobalSecurityConfig" target="21" />
+      <module name="GlobalServiceJWTver2.0" target="21" />
+      <module name="GlobalUserAuthService" target="17" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="AuthServer" options="-parameters" />
+      <module name="Client" options="-parameters" />
+      <module name="EurekaServer" options="-parameters" />
+      <module name="GatewayServer" options="-parameters" />
+      <module name="GlobalAuthService" options="-parameters" />
+      <module name="GlobalServiceJWT" options="-parameters" />
+      <module name="GlobalServiceJWT1" options="-parameters" />
+      <module name="GlobalServiceJWTver2.0" options="-parameters" />
+      <module name="GlobalUserAuthService" options="-parameters" />
+      <module name="ResourceServer" options="-parameters" />
+    </option>
+  </component>
+</project>

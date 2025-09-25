@@ -1,0 +1,14 @@
+
+jwt:
+  secret: "d4e1f8a92c3b7e6f5d0a9b8c7d2e5f3a1b4c6d9e2f7a8b3c5d6e9f0a2b5c8d1e4f6a9b2c7d0e3f5a8b1c4d7e0f2a5b8cb"
+
+server:
+  port: 8083
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+spring:
+  application:
+    name: resource-server

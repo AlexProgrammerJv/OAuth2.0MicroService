@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="MavenProjectsManager">
+    <option name="originalFiles">
+      <list>
+        <option value="$PROJECT_DIR$/Client/Java_HomeworkSpringSem7_Client/pom.xml" />
+        <option value="$PROJECT_DIR$/AuthServer/Java_HomewokrSpringSem7_AuthServer/pom.xml" />
+        <option value="$PROJECT_DIR$/ResourceServer/Java_HomewokrSpringSem7_ResourceServer/pom.xml" />
+        <option value="$PROJECT_DIR$/DiscoveryService/EurekaServer/pom.xml" />
+        <option value="$PROJECT_DIR$/AuthServer/AuthServer/pom.xml" />
+        <option value="$PROJECT_DIR$/Client/Client/pom.xml" />
+        <option value="$PROJECT_DIR$/ResourceServer/ResourceServer/pom.xml" />
+        <option value="$PROJECT_DIR$/GatewayServer/pom.xml" />
+        <option value="$PROJECT_DIR$/GatewayServer/GatewayServer/pom.xml" />
+        <option value="$PROJECT_DIR$/GlobalSecurityConfig/pom.xml" />
+        <option value="$PROJECT_DIR$/GlobalServiceJWT/GlobalServiceJWT/pom.xml" />
+        <option value="$PROJECT_DIR$/CustomStarters/GlobalServiceJWT/pom.xml" />
+        <option value="$PROJECT_DIR$/GlobalAuthService/pom.xml" />
+        <option value="$PROJECT_DIR$/Global/pom.xml" />
+        <option value="$PROJECT_DIR$/GlobalUserAuthService/pom.xml" />
+        <option value="$PROJECT_DIR$/CustomStarters/GlobalUserAuthService/pom.xml" />
+        <option value="$PROJECT_DIR$/GlobalServiceJWT/pom.xml" />
+        <option value="$PROJECT_DIR$/GlobalServiceJWTver2.0/pom.xml" />
+      </list>
+    </option>
+    <option name="ignoredFiles">
+      <set>
+        <option value="$PROJECT_DIR$/CustomStarters/GlobalUserAuthService/pom.xml" />
+        <option value="$PROJECT_DIR$/GatewayServer/pom.xml" />
+        <option value="$PROJECT_DIR$/GlobalAuthService/pom.xml" />
+        <option value="$PROJECT_DIR$/GlobalSecurityConfig/pom.xml" />
+        <option value="$PROJECT_DIR$/GlobalServiceJWTver2.0/pom.xml" />
+      </set>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_24" default="true" project-jdk-name="corretto-21" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/out" />
+  </component>
+</project>

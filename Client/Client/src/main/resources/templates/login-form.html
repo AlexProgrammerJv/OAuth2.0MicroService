@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в систему через OAuth2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 440px;
+            overflow: hidden;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .header {
+            background: #4a6bdf;
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-weight: 600;
+            font-size: 24px;
+        }
+
+        .form-container {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .error-message {
+            color: #d9534f;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 25px;
+            text-align: center;
+            display: none;
+            animation: shake 0.5s;
+        }
+
+        .success-message {
+            color: #28a745;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 25px;
+            text-align: center;
+            display: none;
+        }
+
+        .oauth-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #4285F4;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 6px;
+            width: 100%;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 25px;
+            text-decoration: none;
+            box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .oauth-btn:hover {
+            background: #357ae8;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 14px rgba(50, 50, 93, 0.1), 0 3px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .oauth-btn:active {
+            transform: translateY(1px);
+        }
+
+        .oauth-icon {
+            margin-right: 10px;
+            font-weight: bold;
+            font-size: 18px;
+            background: white;
+            color: #4285F4;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #555;
+        }
+
+        .register-link a {
+            color: #4a6bdf;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+            color: #3a5bc9;
+        }
+
+        .info-text {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .security-note {
+            font-size: 14px;
+            color: #6c757d;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            text-align: left;
+        }
+
+        .security-note h3 {
+            margin-bottom: 8px;
+            color: #495057;
+        }
+
+        .security-note ul {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        .security-note li {
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                max-width: 100%;
+            }
+
+            .form-container {
+                padding: 20px;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #4a6bdf;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Добро пожаловать на сторонний клиент!</h1>
+    </div>
+
+    <div class="form-container">
+        <!-- Сообщение об ошибке -->
+        <div id="errorMessage" class="error-message" style="display: none;">
+            Ошибка авторизации. Пожалуйста, попробуйте снова.
+        </div>
+
+        <!-- Сообщение об успехе -->
+        <div id="successMessage" class="success-message" style="display: none;">
+            Авторизация прошла успешно! Перенаправление...
+        </div>
+
+        <p class="info-text">Для входа в систему используйте OAuth2 провайдер. Ваши учетные данные защищены и не
+            передаются клиентскому приложению.</p>
+
+        <!-- Индикатор загрузки -->
+        <div id="loading" class="loading">
+            <div class="loading-spinner"></div>
+            <p id="loadingText">Перенаправление на сервер авторизации...</p>
+        </div>
+
+        <!-- Кнопка OAuth2 провайдера -->
+        <a href="#" id="oauthBtn" class="oauth-btn">
+            <span class="oauth-icon">G</span>
+            <span>Войти через OAuth2 провайдер</span>
+        </a>
+
+        <div class="security-note">
+            <h3>Почему это безопасно?</h3>
+            <ul>
+                <li>Клиентское приложение не видит ваш логин и пароль</li>
+                <li>Аутентификация происходит на защищенном сервере авторизации</li>
+                <li>Приложение получает только токен доступа без прав на изменение данных</li>
+                <li>Используется стандартный протокол OAuth2</li>
+            </ul>
+        </div>
+
+        <div class="register-link">
+            Нет аккаунта? <a href="http://localhost:8080/auth-server/signup">Зарегистрироваться</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const oauthBtn = document.getElementById('oauthBtn');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        const loading = document.getElementById('loading');
+        const loadingText = document.getElementById('loadingText');
+
+        // Показать сообщение об ошибке, если был редирект с параметром error
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('error')) {
+            showStatus(urlParams.get('error_description') || 'Произошла ошибка при авторизации', 'error');
+        }
+
+        // Показать сообщение об успехе, если был редирект с параметром success
+        if (urlParams.has('success')) {
+            showStatus('Авторизация прошла успешно! Перенаправление...', 'success');
+
+            // Перенаправление на главную страницу после успешной авторизации
+            setTimeout(() => {
+                window.location.href = '/';
+            }, 2000);
+        }
+
+        // Обработка нажатия на кнопку OAuth2
+        oauthBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            // Показать индикатор загрузки
+            loading.style.display = 'block';
+            loadingText.textContent = 'Перенаправление на сервер авторизации...';
+
+            // Перенаправление на сервер авторизации
+            // В реальном приложении здесь должен быть правильный URL с параметрами
+            setTimeout(() => {
+                window.location.href = 'http://localhost:8080/auth-server/authentication-form';
+            }, 500);
+        });
+
+       // Если у нас есть код авторизации в URL, значит мы вернулись от сервера авторизации
+if (urlParams.has('code')) {
+    loading.style.display = 'block';
+    loadingText.textContent = 'Обмен кода авторизации на токен...';
+    showStatus('Получение токена доступа...', 'success');
+
+    // Получаем код авторизации и ID пользователя из URL параметров
+    const authCode = urlParams.get('code');
+    const userId = urlParams.get('id'); // получаем ID пользователя
+
+    // Вызываем обмен кода на токен
+    exchangeCodeForToken(authCode, userId);
+}
+
+// Функция для обмена кода на токен
+async function exchangeCodeForToken(code, userId) {
+    try {
+        loadingText.textContent = 'Отправка запроса на обмен кода...';
+
+        const response = await fetch('http://localhost:8080/client/api/exchange-token', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                code: code,
+                id: userId,
+                redirect_uri: window.location.origin + window.location.pathname
+            }),
+            credentials: 'include' // важно для отправки cookies
+        });
+
+        if (!response.ok) {
+            let errorMessage = `Ошибка сервера: ${response.status}`;
+            try {
+                const errorData = await response.json();
+                errorMessage = errorData.message || errorMessage;
+            } catch (e) {
+                // Не удалось распарсить JSON с ошибкой
+            }
+            throw new Error(errorMessage);
+        }
+
+        const result = await response.json();
+        showStatus('Токен успешно получен! Перенаправление в профиль...', 'success');
+        loadingText.textContent = 'Перенаправление в профиль...';
+
+        // Перенаправляем на защищенную страницу профиля
+        // JWT будет автоматически отправлен в cookie при запросе к /profile
+        setTimeout(() => {
+            window.location.href = 'http://localhost:8080/client/profile';
+        }, 1500);
+
+    } catch (error) {
+        console.error('Ошибка при обмене кода на токен:', error);
+        showStatus(`Ошибка: ${error.message}`, 'error');
+        loading.style.display = 'none';
+    }
+}
+
+        // Вспомогательная функция для отображения статуса
+        function showStatus(message, type) {
+            if (type === 'success') {
+                successMessage.textContent = message;
+                successMessage.style.display = 'block';
+                errorMessage.style.display = 'none';
+            } else {
+                errorMessage.textContent = message;
+                errorMessage.style.display = 'block';
+                successMessage.style.display = 'none';
+            }
+        }
+    });
+</script>
+</body>
+</html>

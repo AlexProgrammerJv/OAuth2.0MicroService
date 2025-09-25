@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация прошла успешно</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .header {
+            background: #4a6bdf;
+            color: white;
+            padding: 25px 30px;
+        }
+
+        .header h1 {
+            font-weight: 600;
+            font-size: 24px;
+        }
+
+        .content {
+            padding: 50px 30px 30px;
+        }
+
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background-color: #4ade80;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 1.5s infinite;
+        }
+
+        .success-icon::after {
+            content: "✓";
+            font-size: 50px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .success-title {
+            font-size: 26px;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .success-message {
+            color: #555;
+            margin-bottom: 10px;
+            line-height: 1.5;
+            font-size: 18px;
+        }
+
+        .username {
+            color: #4a6bdf;
+            font-weight: 600;
+        }
+
+        .email-note {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 30px 0 20px;
+            font-size: 15px;
+            color: #555;
+        }
+
+        .simulate-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 20px;
+        }
+
+        .simulate-btn:hover {
+            background: #5a6268;
+        }
+
+        .dev-note {
+            font-size: 12px;
+            color: #888;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                max-width: 100%;
+            }
+
+            .content {
+                padding: 40px 20px 20px;
+            }
+
+            .success-icon {
+                width: 80px;
+                height: 80px;
+            }
+
+            .success-icon::after {
+                font-size: 40px;
+            }
+
+            .success-title {
+                font-size: 22px;
+            }
+
+            .success-message {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Регистрация завершена</h1>
+    </div>
+
+    <div class="content">
+        <div class="success-icon"></div>
+
+        <h2 class="success-title">Регистрация прошла успешно!</h2>
+
+        <p class="success-message">
+            Поздравляем, <span class="username" id="username">Пользователь</span>!<br>
+            Ваш аккаунт был успешно создан.
+        </p>
+
+        <div class="email-note">
+            На указанный email было отправлено письмо с подтверждением регистрации.
+        </div>
+
+        <button class="simulate-btn" onclick="simulateAuthServer()">
+            Имитировать работу auth сервера
+        </button>
+        <div class="dev-note">(Переход на страницу входа клиента)</div>
+    </div>
+</div>
+
+<script>
+    // Получение имени пользователя из URL параметров (если есть)
+ document.addEventListener('DOMContentLoaded', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const username = urlParams.get('username');
+
+    if (username) {
+        document.getElementById('username').textContent = username;
+    }
+});
+
+    // Функция для имитации работы auth сервера
+    function simulateAuthServer() {
+        // Перенаправление на страницу входа клиента
+        window.location.href = 'http://localhost:8080/client/login-form';
+    }
+</script>
+</body>
+</html>
